@@ -7,8 +7,8 @@ from mock_network import MockNetworkManager
 load_dotenv()
 
 client = OpenAI(
-    api_key=os.getenv("GEMINI_API_KEY"),
-    base_url="https://generativelanguage.googleapis.com/v1beta/openai/"
+    api_key=os.getenv("GROQ_API_KEY"),
+    base_url="https://api.groq.com/openai/v1"
 )
 network = MockNetworkManager()
 
@@ -77,7 +77,7 @@ def run_conversation(user_prompt):
     
     while True:
         response = client.chat.completions.create(
-            model="gemini-2.5-flash",
+                model="qwen/qwen3.8-27b",
             messages=messages,
             tools=get_tools(),
             tool_choice="auto"
@@ -111,8 +111,8 @@ def run_conversation(user_prompt):
             break
 
 if __name__ == "__main__":
-    if not os.getenv("GEMINI_API_KEY"):
-        print("Error: Please set GEMINI_API_KEY in the .env file")
+    if not os.getenv("GROQ_API_KEY"):
+        print("Error: Please set GROQ_API_KEY in the .env file")
         exit(1)
         
     run_conversation("Can you check the status of web-02? If it's offline, go ahead and restart it.")
